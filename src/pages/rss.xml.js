@@ -9,7 +9,10 @@ export async function GET(context) {
 		description: SITE_DESCRIPTION,
 		site: context.site,
 		items: posts.map((post) => ({
-			...post.data,
+			title: post.data.title,
+			description: post.data.summary,
+			pubDate: post.data.date,
+			categories: [post.data.category, post.data.subcategory],
 			link: `/blog/${post.id}/`,
 		})),
 	});
