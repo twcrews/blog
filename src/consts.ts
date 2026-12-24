@@ -4,6 +4,8 @@ export const SITE_TITLE = 'crews.blog';
 export const SITE_DESCRIPTION = 'Writing by Tommy Crews on technology, religion and more.';
 export const SITE_URL = 'https://crews.blog';
 export const GITHUB_URL = 'https://github.com/twcrews';
+/** The author named in each post's structured data. */
+export const AUTHOR = { name: 'Tommy Crews', url: `${SITE_URL}/about/` };
 
 /** Previews per page on the homepage and every list page. */
 export const PAGE_SIZE = 10;

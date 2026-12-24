@@ -1,18 +1,23 @@
 ---
 import { SITE_TITLE } from '../consts';
+import type { ShareImage } from '../lib/seo';
 
 interface Props {
 	title?: string;
 	description: string;
 	ogType?: 'website' | 'article';
-	/** Alt text for the share image, when it shows something specific. */
-	imageAlt?: string;
+	/** The share image. Leave it out for the site-wide image. */
+	image?: ShareImage;
 }
 
-const { title, description, ogType = 'website', imageAlt } = Astro.props;
+const {
+	title,
+	description,
+	ogType = 'website',
+	image = { url: new URL('/og-image.png', Astro.site).href, width: 1200, height: 630 },
+} = Astro.props;
 const pageTitle = title ? `${title} · ${SITE_TITLE}` : SITE_TITLE;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const shareImage = new URL('/og-image.png', Astro.site);
 ---
 
 <meta charset="utf-8" />
@@ -20,6 +25,8 @@ const shareImage = new URL('/og-image.png', Astro.site);
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL} />
+<!-- Let search results show a large image preview. -->
+<meta name="robots" content="max-image-preview:large" />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Brand: design-system/brand, served at the site root -->
@@ -39,8 +46,8 @@ const shareImage = new URL('/og-image.png', Astro.site);
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title ?? SITE_TITLE} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={shareImage} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-{imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+<meta property="og:image" content={image.url} />
+<meta property="og:image:width" content={String(image.width)} />
+<meta property="og:image:height" content={String(image.height)} />
+{image.alt && <meta property="og:image:alt" content={image.alt} />}
 <meta name="twitter:card" content="summary_large_image" />

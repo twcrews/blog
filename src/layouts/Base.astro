@@ -6,6 +6,7 @@ import '@crews-blog/design-system/css/crews-blog.css';
 import BaseHead from '../components/BaseHead.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteNav from '../components/SiteNav.astro';
+import type { ShareImage } from '../lib/seo';
 
 interface Props {
 	title?: string;
@@ -13,16 +14,17 @@ interface Props {
 	/** Top-level category slug: sets the page accent and the active nav tab. */
 	category?: string;
 	ogType?: 'website' | 'article';
-	imageAlt?: string;
+	/** The share image: see BaseHead. */
+	image?: ShareImage;
 }
 
-const { title, description, category, ogType, imageAlt } = Astro.props;
+const { title, description, category, ogType, image } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en" data-category={category}>
 	<head>
-		<BaseHead title={title} description={description} ogType={ogType} imageAlt={imageAlt} />
+		<BaseHead title={title} description={description} ogType={ogType} image={image} />
 		<slot name="head" />
 	</head>
 	<body>

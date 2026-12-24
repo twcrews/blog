@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import PostPreview from '../../components/PostPreview.astro';
-import { GISCUS, SITE_URL } from '../../consts';
+import { AUTHOR, GISCUS, SITE_TITLE, SITE_URL } from '../../consts';
 import Base from '../../layouts/Base.astro';
 import {
 	categoryOf,
@@ -16,6 +16,7 @@ import {
 	subcategoryUrl,
 	typeUrl,
 } from '../../lib/posts';
+import { cropImage, jsonLd } from '../../lib/seo';
 
 export async function getStaticPaths() {
 	const posts = await getPosts();
@@ -32,12 +33,40 @@ const { data } = post;
 const { Content } = await render(post);
 const category = categoryOf(post);
 const title = plainTitle(data.title);
+
+// The hero, when there is one, is the share image and the structured-data image.
+// Without one, the post uses the site-wide share image (DESIGN.md: PostShareImage).
+// Google asks for 16:9, 4:3 and 1:1 crops, each at least 1200px wide where the source allows.
+const site = Astro.site!;
+const heroCrops = data.heroImage
+	? await Promise.all([16 / 9, 4 / 3, 1].map((ratio) => cropImage(data.heroImage!, ratio, site)))
+	: [];
+const shareImage = data.heroImage
+	? { ...(await cropImage(data.heroImage, 1200 / 630, site)), alt: data.heroAlt || undefined }
+	: undefined;
+const url = new URL(Astro.url.pathname, site).href;
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'BlogPosting',
+	headline: title,
+	description: data.summary,
+	url,
+	mainEntityOfPage: url,
+	datePublished: data.date.toISOString(),
+	dateModified: (data.updatedDate ?? data.date).toISOString(),
+	author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url },
+	publisher: { '@type': 'Organization', name: SITE_TITLE, url: SITE_URL },
+	articleSection: category.name,
+	keywords: data.tags,
+	...(heroCrops.length && { image: heroCrops.map((c) => c.url) }),
+};
 ---
 
-<Base title={title} description={data.summary} category={category.slug} ogType="article" imageAlt={title}>
+<Base title={title} description={data.summary} category={category.slug} ogType="article" image={shareImage}>
 	<Fragment slot="head">
 		<meta property="article:published_time" content={data.date.toISOString()} />
 		{data.updatedDate && <meta property="article:modified_time" content={data.updatedDate.toISOString()} />}
+		<script type="application/ld+json" set:html={jsonLd(structuredData)} />
 	</Fragment>
 	{
 		data.heroImage && (
