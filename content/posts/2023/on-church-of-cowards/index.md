@@ -5,6 +5,9 @@ date: 2023-07-14
 type: "Review"
 category: "Religion"
 subcategory: "Book Reviews"
+heroImage: ./hero.jpg
+heroAlt: "A fire erupted on the roof of Notre Dame Cathedral in Paris on April 15, 2019."
+heroCaption: "Sipa via AP Images for The Nation (thenation.com)"
 tags: ["matt-walsh", "church", "progressive-christianity"]
 quote: "Our challenge is to walk away from the comfortable life, promised us if only we keep our heads down and fall in line, and proudly give it up for the One who gave up everything."
 ---
