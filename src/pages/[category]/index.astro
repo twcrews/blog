@@ -1,0 +1,39 @@
+---
+import ArchiveList from '../../components/ArchiveList.astro';
+import { SITE_TITLE } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import { activeCategories, type Category, getPosts, type Post, subcategoryUrl } from '../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return activeCategories(posts).map((category) => ({
+		params: { category: category.slug },
+		props: { category, posts: posts.filter((p) => p.data.category === category.name) },
+	}));
+}
+
+interface Props {
+	category: Category;
+	posts: Post[];
+}
+
+const { category, posts } = Astro.props;
+
+// Direct children, most posts first.
+const counts = new Map<string, number>();
+for (const p of posts) counts.set(p.data.subcategory, (counts.get(p.data.subcategory) ?? 0) + 1);
+const subcategories = [...counts]
+	.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+	.map(([name, count]) => ({ name, count, href: subcategoryUrl(category, name) }));
+---
+
+<Base title={category.name} description={`${category.name} posts on ${SITE_TITLE}.`} category={category.slug}>
+	<ArchiveList
+		kind="category"
+		title={category.name}
+		posts={posts}
+		filters={['type', 'tag']}
+		category={category.slug}
+		subcategories={subcategories}
+	/>
+</Base>

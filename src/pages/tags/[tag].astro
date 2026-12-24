@@ -1,0 +1,26 @@
+---
+import ArchiveList from '../../components/ArchiveList.astro';
+import { SITE_TITLE } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import { getPosts, type Post, slugify } from '../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	const tags = [...new Set(posts.flatMap((p) => p.data.tags))];
+	return tags.map((tag) => ({
+		params: { tag: slugify(tag) },
+		props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
+	}));
+}
+
+interface Props {
+	tag: string;
+	posts: Post[];
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<Base title={tag} description={`Posts tagged ${tag} on ${SITE_TITLE}.`}>
+	<ArchiveList kind="tag" title={tag} posts={posts} filters={['category', 'type']} />
+</Base>

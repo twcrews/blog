@@ -1,0 +1,19 @@
+---
+import PostPreview from '../components/PostPreview.astro';
+import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib/posts';
+
+// Candidates for the random suggestion: the newest posts.
+const candidates = (await getPosts()).slice(0, 15);
+---
+
+<Base title="Page not found" description="This page is missing or deleted.">
+	<meta slot="head" name="robots" content="noindex" />
+	<div class="page not-found">
+		<h1 class="post-title">Page not found</h1>
+		<p class="post-dek">This page is missing or deleted. Here’s a post you might like instead.</p>
+		<div class="post-list" data-random>
+			{candidates.map((post) => <PostPreview post={post} />)}
+		</div>
+	</div>
+</Base>

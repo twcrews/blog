@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import PostPreview from '../../components/PostPreview.astro';
+import { GISCUS, SITE_URL } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import {
+	categoryOf,
+	categoryUrl,
+	formatDate,
+	getPosts,
+	isoDate,
+	plainTitle,
+	type Post,
+	relatedPosts,
+	subcategoryUrl,
+	typeUrl,
+} from '../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return posts.map((post) => ({ params: { slug: post.id }, props: { post, related: relatedPosts(post, posts) } }));
+}
+
+interface Props {
+	post: Post;
+	related: Post[];
+}
+
+const { post, related } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const category = categoryOf(post);
+const title = plainTitle(data.title);
+---
+
+<Base title={title} description={data.summary} category={category.slug} ogType="article" imageAlt={title}>
+	<Fragment slot="head">
+		<meta property="article:published_time" content={data.date.toISOString()} />
+		{data.updatedDate && <meta property="article:modified_time" content={data.updatedDate.toISOString()} />}
+	</Fragment>
+	{
+		data.heroImage && (
+			<figure class="post-hero">
+				<Image
+					src={data.heroImage}
+					alt={data.heroAlt}
+					widths={[720, 1440, 2400]}
+					sizes="100vw"
+					loading="eager"
+					fetchpriority="high"
+				/>
+				{data.heroCaption && <figcaption>{data.heroCaption}</figcaption>}
+			</figure>
+		)
+	}
+	<article class="page">
+		<header class="post-header">
+			<h1 class="post-title">{title}</h1>
+			<p class="post-dek">{data.summary}</p>
+			<p class="post-meta">
+				<time datetime={isoDate(data.date)}>{formatDate(data.date)}</time> · <a href={typeUrl(data.type)}>{data.type}</a> ·{' '}
+				<a href={categoryUrl(category)}>{category.name}</a> ·{' '}
+				<a href={subcategoryUrl(category, data.subcategory)}>{data.subcategory}</a>
+			</p>
+			<hr class="accent-divider" />
+		</header>
+		<div class="post-body">
+			{
+				data.quote && (
+					<aside class="featured-quote" aria-label="Featured quote">
+						<p>{data.quote}</p>
+					</aside>
+				)
+			}
+			<Content />
+		</div>
+		<section class="related" aria-labelledby="related-heading">
+			<h2 class="related-heading" id="related-heading">Continue reading</h2>
+			<div class="post-list">
+				{related.map((p) => <PostPreview post={p} />)}
+			</div>
+		</section>
+		{
+			GISCUS.categoryId && (
+				<section class="comments" aria-labelledby="comments-heading">
+					<h2 class="comments-heading" id="comments-heading">Comments</h2>
+					<script
+						is:inline
+						src="https://giscus.app/client.js"
+						data-repo={GISCUS.repo}
+						data-repo-id={GISCUS.repoId}
+						data-category={GISCUS.category}
+						data-category-id={GISCUS.categoryId}
+						data-mapping="pathname"
+						data-strict="1"
+						data-reactions-enabled="1"
+						data-emit-metadata="0"
+						data-input-position="bottom"
+						data-theme={`${SITE_URL}/giscus/crews-blog.css`}
+						data-lang="en"
+						data-loading="lazy"
+						crossorigin="anonymous"
+						async
+					/>
+				</section>
+			)
+		}
+	</article>
+</Base>

@@ -1,0 +1,25 @@
+---
+import ArchiveList from '../../components/ArchiveList.astro';
+import { SITE_TITLE, TYPES } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import { getPosts, type Post, slugify } from '../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return TYPES.filter((type) => posts.some((p) => p.data.type === type)).map((type) => ({
+		params: { type: slugify(type) },
+		props: { type, posts: posts.filter((p) => p.data.type === type) },
+	}));
+}
+
+interface Props {
+	type: string;
+	posts: Post[];
+}
+
+const { type, posts } = Astro.props;
+---
+
+<Base title={type} description={`${type} posts on ${SITE_TITLE}.`}>
+	<ArchiveList kind="type" title={type} posts={posts} filters={['category', 'tag']} />
+</Base>

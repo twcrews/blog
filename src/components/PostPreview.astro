@@ -1,0 +1,57 @@
+---
+// A post's entry in a list. The data-* attributes let the list script filter, sort
+// and search previews in the browser.
+import { Image } from 'astro:assets';
+import {
+	categoryOf,
+	categoryUrl,
+	isoDate,
+	plainTitle,
+	type Post,
+	postUrl,
+	searchText,
+	slugify,
+	subcategoryUrl,
+} from '../lib/posts';
+import CategoryPath from './CategoryPath.astro';
+import PostDetails from './PostDetails.astro';
+
+interface Props {
+	post: Post;
+	/** Include the post's text for in-browser search. Only the search page needs it. */
+	searchable?: boolean;
+}
+
+const { post, searchable = false } = Astro.props;
+const { data } = post;
+const category = categoryOf(post);
+const url = postUrl(post);
+---
+
+<article
+	class="post-preview"
+	data-category={category.slug}
+	data-date={isoDate(data.date)}
+	data-type={slugify(data.type)}
+	data-tags={data.tags.map(slugify).join(' ')}
+	data-search={searchable ? searchText(post) : undefined}
+>
+	<div class="post-preview-text">
+		<CategoryPath
+			levels={[
+				{ name: category.name, href: categoryUrl(category) },
+				{ name: data.subcategory, href: subcategoryUrl(category, data.subcategory) },
+			]}
+		/>
+		<h2 class="post-preview-title"><a href={url}>{plainTitle(data.title)}</a></h2>
+		{data.summary && <p class="post-preview-dek">{data.summary}</p>}
+		<PostDetails post={post} />
+	</div>
+	{
+		data.heroImage && (
+			<a class="post-preview-image" href={url} tabindex="-1" aria-hidden="true">
+				<Image src={data.heroImage} alt="" widths={[448, 896]} sizes="14rem" loading="lazy" />
+			</a>
+		)
+	}
+</article>

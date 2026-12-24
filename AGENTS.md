@@ -31,3 +31,10 @@ The design system in `design-system/` is the source of truth for the site's look
 - Run `npm run storybook` from the repository root to browse it at http://localhost:6006.
 
 When changing the system, update `DESIGN.md`, the CSS/JS or tokens, and the matching page in `design-system/examples/` together. `tokens.json` is the source for `css/tokens.css`; change both.
+
+## Site structure
+
+- Templates output the design system's markup and class names and add no styles of their own. The base layout loads its CSS, and `src/scripts/site.ts` starts its scripts.
+- The site is static. List pages ship every matching preview, and `src/scripts/lists.ts` applies the query string (filters, sort, `q`, `page`) in the browser.
+- Brand files and the Giscus theme are served from `design-system/` by endpoints in `src/pages/`. Don't copy them into `public/`.
+- Categories, post types, page size and Giscus settings live in `src/consts.ts`.

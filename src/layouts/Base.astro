@@ -1,0 +1,39 @@
+---
+// The frame every page shares: skip link, nav, main and footer as direct children
+// of <body>, which is what holds the footer to the bottom of short pages.
+import '@crews-blog/design-system/css/tokens.css';
+import '@crews-blog/design-system/css/crews-blog.css';
+import BaseHead from '../components/BaseHead.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteNav from '../components/SiteNav.astro';
+
+interface Props {
+	title?: string;
+	description: string;
+	/** Top-level category slug: sets the page accent and the active nav tab. */
+	category?: string;
+	ogType?: 'website' | 'article';
+	imageAlt?: string;
+}
+
+const { title, description, category, ogType, imageAlt } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-category={category}>
+	<head>
+		<BaseHead title={title} description={description} ogType={ogType} imageAlt={imageAlt} />
+		<slot name="head" />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<SiteNav active={category} />
+		<main id="main" tabindex="-1">
+			<slot />
+		</main>
+		<SiteFooter />
+		<script>
+			import '../scripts/site';
+		</script>
+	</body>
+</html>

@@ -2,6 +2,7 @@
 title: "The Common Library: an Antipattern"
 summary: "Why you should never use a common library in your code"
 date: 2023-06-21
+type: "Essay"
 category: "Technology"
 subcategory: "Software Engineering"
 tags: ["code", "architecture", "patterns", "design"]

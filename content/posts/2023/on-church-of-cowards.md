@@ -2,6 +2,7 @@
 title: "On _Church of Cowards_"
 summary: "If you don't like this book, it might be about you"
 date: 2023-07-14
+type: "Review"
 category: "Religion"
 subcategory: "Book Reviews"
 tags: ["matt-walsh", "church", "progressive-christianity"]

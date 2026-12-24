@@ -1,0 +1,23 @@
+---
+// The category path above a preview, featured post or archive title: each level a link.
+interface Props {
+	levels: { name: string; href: string }[];
+}
+
+const { levels } = Astro.props;
+---
+
+<nav class="post-preview-crumbs" aria-label="Category">
+	{
+		levels.map((level, i) => (
+			<>
+				{i > 0 && (
+					<span class="post-preview-sep" aria-hidden="true">
+						/
+					</span>
+				)}
+				<a href={level.href}>{level.name}</a>
+			</>
+		))
+	}
+</nav>

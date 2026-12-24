@@ -1,0 +1,24 @@
+---
+import { activeCategories, categoryUrl, getPosts } from '../lib/posts';
+
+interface Props {
+	/** Slug of the top-level category whose tab is active, if any. */
+	active?: string;
+}
+
+const { active } = Astro.props;
+const categories = activeCategories(await getPosts());
+---
+
+<header class="site-nav">
+	<a class="site-logo" href="/"><b>crews</b>.blog</a>
+	<nav class="site-tabs" aria-label="Categories">
+		{
+			categories.map((c) => (
+				<a class="site-tab" href={categoryUrl(c)} data-category={c.slug} aria-current={c.slug === active ? 'true' : undefined}>
+					{c.name}
+				</a>
+			))
+		}
+	</nav>
+</header>

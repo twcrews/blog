@@ -2,6 +2,7 @@
 title: "Release Less Code More Often"
 summary: "You aren't shipping often enough"
 date: 2023-07-06
+type: "Essay"
 category: "Technology"
 subcategory: "Software Engineering"
 tags: ["devops", "project-management", "ci-cd", "agile"]

@@ -1,0 +1,37 @@
+---
+import ArchiveList from '../../components/ArchiveList.astro';
+import { SITE_TITLE } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import { activeCategories, type Category, categoryUrl, getPosts, type Post, slugify } from '../../lib/posts';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return activeCategories(posts).flatMap((category) => {
+		const inCategory = posts.filter((p) => p.data.category === category.name);
+		const names = [...new Set(inCategory.map((p) => p.data.subcategory))];
+		return names.map((name) => ({
+			params: { category: category.slug, subcategory: slugify(name) },
+			props: { category, name, posts: inCategory.filter((p) => p.data.subcategory === name) },
+		}));
+	});
+}
+
+interface Props {
+	category: Category;
+	name: string;
+	posts: Post[];
+}
+
+const { category, name, posts } = Astro.props;
+---
+
+<Base title={`${name} · ${category.name}`} description={`${name} posts in ${category.name} on ${SITE_TITLE}.`} category={category.slug}>
+	<ArchiveList
+		kind="category"
+		title={name}
+		posts={posts}
+		filters={['type', 'tag']}
+		category={category.slug}
+		path={[{ name: category.name, href: categoryUrl(category) }]}
+	/>
+</Base>

@@ -1,0 +1,25 @@
+---
+// The details line under a preview or featured post: date · type, then tags.
+import { formatDate, isoDate, type Post, tagUrl, typeUrl } from '../lib/posts';
+
+interface Props {
+	post: Post;
+}
+
+const { data } = Astro.props.post;
+---
+
+<div class="post-preview-meta">
+	<span><time datetime={isoDate(data.date)}>{formatDate(data.date)}</time> · <a href={typeUrl(data.type)}>{data.type}</a></span>
+	{
+		data.tags.length > 0 && (
+			<ul class="post-preview-tags" aria-label="Tags">
+				{data.tags.map((tag) => (
+					<li>
+						<a href={tagUrl(tag)}>{tag}</a>
+					</li>
+				))}
+			</ul>
+		)
+	}
+</div>

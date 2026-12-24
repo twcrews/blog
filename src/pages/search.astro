@@ -1,0 +1,15 @@
+---
+// Search results, filtered in the browser from every post's text. The nav's search
+// field submits ?q=… here.
+import ArchiveList from '../components/ArchiveList.astro';
+import { SITE_TITLE } from '../consts';
+import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base title="Search" description={`Search ${SITE_TITLE}.`}>
+	<meta slot="head" name="robots" content="noindex" />
+	<ArchiveList kind="search" title="Search" posts={posts} filters={['category', 'type', 'tag']} />
+</Base>

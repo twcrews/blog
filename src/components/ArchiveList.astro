@@ -1,0 +1,55 @@
+---
+// A page that lists posts by one thing (ArchiveHeader, ListControls, the PostPreview
+// list). The list script handles filters, sort, search, pagination and the empty state.
+import { PAGE_SIZE } from '../consts';
+import { filtersFor } from '../lib/filters';
+import { type Post, postCount } from '../lib/posts';
+import CategoryPath from './CategoryPath.astro';
+import ListControls from './ListControls.astro';
+import PostPreview from './PostPreview.astro';
+
+interface Props {
+	kind: 'category' | 'tag' | 'type' | 'search';
+	title: string;
+	posts: Post[];
+	filters: ('type' | 'tag' | 'category')[];
+	/** Top-level category slug, for category pages. */
+	category?: string;
+	/** The path above the title, for subcategory pages. */
+	path?: { name: string; href: string }[];
+	/** Direct children, for top-level category pages. */
+	subcategories?: { name: string; href: string; count: number }[];
+}
+
+const { kind, title, posts, filters, category, path, subcategories = [] } = Astro.props;
+const kindLabel = { category: 'Category', tag: 'Tag', type: 'Type', search: 'Search' }[kind];
+const search = kind === 'search';
+---
+
+<div class="page" data-category={category} data-list data-page-size={PAGE_SIZE}>
+	<header class="archive-header" data-kind={kind}>
+		{path && <CategoryPath levels={path} />}
+		<h1 class="archive-title" data-search-title={search ? '' : undefined}>{title}</h1>
+		<p class="archive-meta">{kindLabel} · <span data-count>{postCount(posts.length)}</span></p>
+		{
+			subcategories.length > 0 && (
+				<nav class="archive-subcategories" aria-label="Subcategories">
+					<ul>
+						{subcategories.map((s) => (
+							<li>
+								<a href={s.href}>
+									{s.name}
+									<span class="archive-count">{s.count}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			)
+		}
+	</header>
+	<ListControls filters={filtersFor(posts, filters)} search={search} />
+	<div class="post-list">
+		{posts.map((post) => <PostPreview post={post} searchable={search} />)}
+	</div>
+</div>
