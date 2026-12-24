@@ -1,3 +1,13 @@
+---
+title: "On _Church of Cowards_"
+summary: "If you don't like this book, it might be about you"
+date: 2023-07-14
+category: "Religion"
+subcategory: "Book Reviews"
+tags: ["matt-walsh", "church", "progressive-christianity"]
+quote: "Our challenge is to walk away from the comfortable life, promised us if only we keep our heads down and fall in line, and proudly give it up for the One who gave up everything."
+---
+
 I’ve started reading Matt Walsh’s *Church of Cowards*, which serves as a heavy indictment of the state of modern American Christianity. At time of writing, I’ve only read the first two chapters. I already feel totally convicted; almost ashamed to declare my citizenship in the Kingdom. 
 
 # TL;DR
@@ -24,7 +34,7 @@ Scripture tells us that before Christ returns, there will be a great apostasy; a
 
 I’m reminded of Revelation’s message to the church in Sardis:
 
-> I know your works. You have the reputation of being alive, but you are dead…If you will not wake up, I will come like a thief, and you will not know at what hour I will come against you. ‭‭(Rev.‬ ‭3‬:‭1b, 3b ESV‬‬)
+> I know your works. You have the reputation of being alive, but you are dead…If you will not wake up, I will come like a thief, and you will not know at what hour I will come against you. (Rev. 3:1b, 3b ESV)
 
 # Contemporary Challenges
 

@@ -1,0 +1,31 @@
+import { Meta, Markdown } from "@storybook/addon-docs/blocks";
+import { spec } from "../lib/spec.js";
+import { tokens } from "../lib/tokens.js";
+
+<Meta title="Foundations/Layout" />
+
+# Layout
+
+<Markdown>{spec("Layout")}</Markdown>
+
+## Measurement tokens
+
+{["spacing", "layout", "radius", "stroke"].map((key) => (
+  <div key={key}>
+    <h3>{key[0].toUpperCase() + key.slice(1)}</h3>
+    <p>{tokens[key].note}</p>
+    <div className="ds-panel">
+      {tokens[key].tokens.map((token) => (
+        <div className="ds-scale" key={token.name}>
+          <div className="ds-scale-label">
+            <b>{token.name}</b> {token.value}
+            {token.usage && <div>{token.usage}</div>}
+          </div>
+          {key === "spacing" && <div className="ds-scale-bar" style={{ width: token.value }} />}
+          {key === "stroke" && <div className="ds-scale-bar" style={{ width: "4rem", height: token.value }} />}
+          {key === "radius" && <div style={{ width: "3rem", height: "3rem", border: "1px solid var(--color-title)", borderRadius: token.value }} />}
+        </div>
+      ))}
+    </div>
+  </div>
+))}

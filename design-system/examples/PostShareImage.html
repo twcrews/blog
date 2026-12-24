@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostShareImage: crews.blog example</title>
+<!-- PostShareImage. 1200 x 630, rendered per post at build time. Working reference markup; see DESIGN.md for the rules. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/crews-blog.css">
+<script src="../js/crews-blog.js"></script>
+</head>
+<body>
+<style>
+  .og {
+    --accent: #0088FF;
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #FFFFFF;
+    color: #000000;
+  }
+  .og-strip { height: 16px; background: var(--accent); }
+  .og-main { position: absolute; left: 80px; right: 80px; top: 76px; }
+  .og-path { margin: 0 0 20px; font: 400 26px/1.3 "Archivo", system-ui, sans-serif; color: #6B6B6B; }
+  .og-path span { padding: 0 0.35em; }
+  .og-title {
+    margin: 0;
+    font: 900 76px/1.08 "Archivo", system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    color: #000000;
+  }
+  .og-title.og-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  /* The category accent bar hangs in the margin beside the title, as in post previews */
+  .og-title-wrap { position: relative; }
+  .og-title-wrap::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 6px;
+    left: -32px;
+    width: 10px;
+    background: var(--accent);
+  }
+  .og-dek {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin: 24px 0 0;
+    max-width: 960px;
+    font: italic 400 32px/1.35 "Source Serif 4", Georgia, serif;
+    color: #555555;
+  }
+  .og-dek:empty { display: none; }
+  .og-foot {
+    position: absolute;
+    left: 80px;
+    bottom: 64px;
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    font: 400 26px/1 "Archivo", system-ui, sans-serif;
+    color: #6B6B6B;
+  }
+  .og-logo { font: 200 36px/1 "Archivo", system-ui, sans-serif; letter-spacing: -0.01em; color: #000000; }
+  .og-logo b { font-weight: 900; }
+</style>
+<div class="og" style="position:relative">
+  <div class="og-strip"></div>
+  <div class="og-main">
+    <p class="og-path">Technology<span>/</span>Web<span>/</span>CSS</p>
+    <div class="og-title-wrap"><h1 class="og-title">Why I keep this site quiet</h1></div>
+    <p class="og-dek">A short note on type, space, and leaving things out.</p>
+  </div>
+  <div class="og-foot"><span class="og-logo"><b>crews</b>.blog</span><span>December 16, 2026</span></div>
+  <script>
+    // Shrinks a long title until it fits three lines (down to 52px), once the fonts have loaded.
+    // A build script waits for window.ogReady before taking the screenshot.
+    window.ogReady = document.fonts.ready.then(function () {
+      var t = document.querySelector(".og-title"), dek = document.querySelector(".og-dek"), size = 76;
+      t.style.maxHeight = "none";
+      function lines() { return Math.round(t.getBoundingClientRect().height / (1.08 * size)); }
+      while (lines() > 3 && size > 52) { size -= 2; t.style.fontSize = size + "px"; }
+      if (lines() > 3) t.classList.add("og-clamp");
+      if (lines() >= 3) dek.style.webkitLineClamp = "1";
+      document.querySelector(".og").setAttribute("data-ready", "");
+    });
+  </script>
+</div>
+</body>
+</html>

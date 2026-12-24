@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button: crews.blog example</title>
+<!-- Button. Rest, hover, pressed, focus; on the page and on a surface. Working reference markup; see DESIGN.md for the rules. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/crews-blog.css">
+<script src="../js/crews-blog.js"></script>
+</head>
+<body>
+<style>.row{display:flex;gap:1rem;padding:1.5rem 1.25rem}.wrap{padding:0 2rem 1.5rem}</style>
+<div class="wrap">
+<div class="row">
+  <button class="button">Rest</button>
+  <button class="button" style="background:var(--color-hover-bg)">Hover</button>
+  <button class="button" style="background:var(--color-press-bg)">Pressed</button>
+  <button class="button" style="outline:var(--stroke-focus) solid var(--color-title);outline-offset:var(--stroke-focus)">Focus</button>
+</div>
+<div class="surface row">
+  <button class="button">Rest</button>
+  <button class="button" style="background:var(--color-hover-bg)">Hover</button>
+  <button class="button" style="background:var(--color-press-bg)">Pressed</button>
+  <button class="button" style="outline:var(--stroke-focus) solid var(--color-title);outline-offset:var(--stroke-focus)">Focus</button>
+</div>
+</div>
+</body>
+</html>

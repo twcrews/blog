@@ -1,17 +1,16 @@
-- [TL;DR](#tldr)
-- [Why Common Libraries](#why-common-libraries)
-	- [Convenience](#convenience)
-	- [Dependency Management](#dependency-management)
-	- [Laziness](#laziness)
-- [The Trash Bin](#the-trash-bin)
-- [In Conclusion](#in-conclusion)
-
-
-2023-06-21
+---
+title: "The Common Library: an Antipattern"
+summary: "Why you should never use a common library in your code"
+date: 2023-06-21
+category: "Technology"
+subcategory: "Software Engineering"
+tags: ["code", "architecture", "patterns", "design"]
+quote: "Common libraries are an attractive means to sweep the hard task of naming under the rug."
+---
 
 As software engineers, we've all seen many large, well-architected projects that split their logic into multiple libraries. As our codebases grow larger and more complex, it's necessary to partition our code into a hierarchy of responsibility. If we didn't do this, we'd have a disorganized mess on our hands, taking the form of antipatterns such as spaghetti code or [The Blob](https://sourcemaking.com/antipatterns/the-blob).
 
-In the process of this organization, nearly all projects develop a _shared_ or _common_ library. As these names suggest, this is where code goes when it has multiple dependents. These libraries are ubiquitous, and serve as a convenient catch-all for logic, configuration, or dependencies that either need to be reused or don't fit in an existing library.
+In the process of this organization, nearly all projects develop a *shared* or *common* library. As these names suggest, this is where code goes when it has multiple dependents. These libraries are ubiquitous, and serve as a convenient catch-all for logic, configuration, or dependencies that either need to be reused or don't fit in an existing library.
 
 Unfortunatly, common libraries are themselves an antipattern, in my not-so-humble opinion. Here's why.
 
@@ -39,7 +38,7 @@ This is the real elephant in the room. The truth is that common libraries are an
 
 # The Trash Bin
 
-Common libraries have a tendency to devolve into technical debt of one form or another. They are ambiguous by their nature: the word _common_ is a direct antonym of _specific_.
+Common libraries have a tendency to devolve into technical debt of one form or another. They are ambiguous by their nature: the word *common* is a direct antonym of *specific*.
 
 Likely the most prevalent issue with common libraries is their susceptibility to bloat. As previously stated, they're a catch-all; an excuse to dump code that doesn't immediately fit in a more specific part of the project. 
 
@@ -51,4 +50,4 @@ Rather than discard unused code, the engineer may be tempted to drop it into the
 
 Common libraries have a lot in common with variables named `x` and `y`: They're vague and they're generally a result of laziness. Most importantly, they make the codebase more difficult to understand.
 
-Take the time to organize _all_ of your code. Name it. Categorize it. Every line has its proper place. Conversely, no code is so generic that it warrants being placed in a universal category. If you think yours is, then you've made it too abstract, and it's a waste of the bytes needed to store it. Get rid of it and make something specific and useful.
+Take the time to organize *all* of your code. Name it. Categorize it. Every line has its proper place. Conversely, no code is so generic that it warrants being placed in a universal category. If you think yours is, then you've made it too abstract, and it's a waste of the bytes needed to store it. Get rid of it and make something specific and useful.

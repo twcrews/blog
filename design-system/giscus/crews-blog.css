@@ -1,0 +1,242 @@
+/* crews.blog theme for Giscus
+   Load it with data-theme="https://<your site>/giscus/crews-blog.css".
+   Follows the reader's light or dark setting, like the site.
+   Based on the variable names in Giscus's own themes (MIT, GitHub Primer). */
+
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&display=swap");
+
+/* Type: Archivo for the interface, Source Serif 4 for what people write */
+html {
+  --font-family-sans: "Archivo", system-ui, sans-serif;
+  --font-family-default: var(--font-family-sans);
+  --font-family-monospace: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+main .markdown {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+main .markdown a {
+  color: var(--color-fg-default);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+main .markdown a:hover { text-decoration-thickness: 2px; }
+
+/* Light */
+main {
+  /* Code: no syntax colors, like code blocks on the site */
+  --color-prettylights-syntax-comment: #6B6B6B;
+  --color-prettylights-syntax-constant: #1A1A1A;
+  --color-prettylights-syntax-entity: #1A1A1A;
+  --color-prettylights-syntax-storage-modifier-import: #1A1A1A;
+  --color-prettylights-syntax-entity-tag: #1A1A1A;
+  --color-prettylights-syntax-keyword: #1A1A1A;
+  --color-prettylights-syntax-string: #1A1A1A;
+  --color-prettylights-syntax-variable: #1A1A1A;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #1A1A1A;
+  --color-prettylights-syntax-invalid-illegal-text: #FFFFFF;
+  --color-prettylights-syntax-invalid-illegal-bg: #1A1A1A;
+  --color-prettylights-syntax-carriage-return-text: #FFFFFF;
+  --color-prettylights-syntax-carriage-return-bg: #1A1A1A;
+  --color-prettylights-syntax-string-regexp: #1A1A1A;
+  --color-prettylights-syntax-markup-list: #1A1A1A;
+  --color-prettylights-syntax-markup-heading: #000000;
+  --color-prettylights-syntax-markup-italic: #1A1A1A;
+  --color-prettylights-syntax-markup-bold: #000000;
+  --color-prettylights-syntax-markup-deleted-text: #1A1A1A;
+  --color-prettylights-syntax-markup-deleted-bg: #F2F2F2;
+  --color-prettylights-syntax-markup-inserted-text: #1A1A1A;
+  --color-prettylights-syntax-markup-inserted-bg: #F2F2F2;
+  --color-prettylights-syntax-markup-changed-text: #1A1A1A;
+  --color-prettylights-syntax-markup-changed-bg: #F2F2F2;
+  --color-prettylights-syntax-markup-ignored-text: #1A1A1A;
+  --color-prettylights-syntax-markup-ignored-bg: #E5E5E5;
+  --color-prettylights-syntax-meta-diff-range: #1A1A1A;
+  --color-prettylights-syntax-brackethighlighter-angle: #6B6B6B;
+  --color-prettylights-syntax-sublimelinter-gutter-mark: #6B6B6B;
+  --color-prettylights-syntax-constant-other-reference-link: #1A1A1A;
+
+  /* Buttons: flat, background change only */
+  --color-btn-text: #000000;
+  --color-btn-bg: #FFFFFF;
+  --color-btn-border: #E5E5E5;
+  --color-btn-shadow: none;
+  --color-btn-inset-shadow: none;
+  --color-btn-hover-bg: #F2F2F2;
+  --color-btn-hover-border: #E5E5E5;
+  --color-btn-active-bg: #E5E5E5;
+  --color-btn-active-border: #E5E5E5;
+  --color-btn-selected-bg: #E5E5E5;
+  /* The Comment button: title-color fill, the one filled button */
+  --color-btn-primary-text: #FFFFFF;
+  --color-btn-primary-bg: #000000;
+  --color-btn-primary-border: #000000;
+  --color-btn-primary-shadow: none;
+  --color-btn-primary-inset-shadow: none;
+  --color-btn-primary-hover-bg: #333333;
+  --color-btn-primary-hover-border: #333333;
+  --color-btn-primary-selected-bg: #333333;
+  --color-btn-primary-selected-shadow: none;
+  --color-btn-primary-disabled-text: #6B6B6B;
+  --color-btn-primary-disabled-bg: #E5E5E5;
+  --color-btn-primary-disabled-border: #E5E5E5;
+
+  --color-action-list-item-default-hover-bg: #F2F2F2;
+  --color-segmented-control-bg: #F2F2F2;
+  --color-segmented-control-button-bg: #FFFFFF;
+  --color-segmented-control-button-selected-border: #6B6B6B;
+
+  /* Text and surfaces */
+  --color-fg-default: #1A1A1A;
+  --color-fg-muted: #6B6B6B;
+  --color-fg-subtle: #6B6B6B;
+  --color-canvas-default: #FFFFFF;
+  --color-canvas-overlay: #FFFFFF;
+  --color-canvas-inset: #FFFFFF;
+  --color-canvas-subtle: #FFFFFF;
+  --color-border-default: #E5E5E5;
+  --color-border-muted: #E5E5E5;
+  --color-neutral-muted: #F2F2F2;
+
+  /* "Accent" in Giscus means links, focus and selection: the site uses its title color for these */
+  --color-accent-fg: #000000;
+  --color-accent-emphasis: #000000;
+  --color-accent-muted: #E5E5E5;
+  --color-accent-subtle: #F2F2F2;
+
+  --color-success-fg: #1A1A1A;
+  --color-attention-fg: #6B6B6B;
+  --color-attention-muted: #E5E5E5;
+  --color-attention-subtle: #F2F2F2;
+  --color-danger-fg: #B23434;
+  --color-danger-muted: #E5E5E5;
+  --color-danger-subtle: #F2F2F2;
+  --color-primer-shadow-inset: none;
+  --color-scale-gray-1: #F2F2F2;
+  --color-scale-blue-1: #E5E5E5;
+  --color-social-reaction-bg-hover: #F2F2F2;
+  --color-social-reaction-bg-reacted-hover: #E5E5E5;
+}
+
+/* Dark */
+@media (prefers-color-scheme: dark) {
+  main {
+    --color-prettylights-syntax-comment: #A0A0A0;
+    --color-prettylights-syntax-constant: #DDDDDD;
+    --color-prettylights-syntax-entity: #DDDDDD;
+    --color-prettylights-syntax-storage-modifier-import: #DDDDDD;
+    --color-prettylights-syntax-entity-tag: #DDDDDD;
+    --color-prettylights-syntax-keyword: #DDDDDD;
+    --color-prettylights-syntax-string: #DDDDDD;
+    --color-prettylights-syntax-variable: #DDDDDD;
+    --color-prettylights-syntax-brackethighlighter-unmatched: #DDDDDD;
+    --color-prettylights-syntax-invalid-illegal-text: #222222;
+    --color-prettylights-syntax-invalid-illegal-bg: #DDDDDD;
+    --color-prettylights-syntax-carriage-return-text: #222222;
+    --color-prettylights-syntax-carriage-return-bg: #DDDDDD;
+    --color-prettylights-syntax-string-regexp: #DDDDDD;
+    --color-prettylights-syntax-markup-list: #DDDDDD;
+    --color-prettylights-syntax-markup-heading: #E5E5E5;
+    --color-prettylights-syntax-markup-italic: #DDDDDD;
+    --color-prettylights-syntax-markup-bold: #E5E5E5;
+    --color-prettylights-syntax-markup-deleted-text: #DDDDDD;
+    --color-prettylights-syntax-markup-deleted-bg: #3D3D3D;
+    --color-prettylights-syntax-markup-inserted-text: #DDDDDD;
+    --color-prettylights-syntax-markup-inserted-bg: #3D3D3D;
+    --color-prettylights-syntax-markup-changed-text: #DDDDDD;
+    --color-prettylights-syntax-markup-changed-bg: #3D3D3D;
+    --color-prettylights-syntax-markup-ignored-text: #DDDDDD;
+    --color-prettylights-syntax-markup-ignored-bg: #474747;
+    --color-prettylights-syntax-meta-diff-range: #DDDDDD;
+    --color-prettylights-syntax-brackethighlighter-angle: #A0A0A0;
+    --color-prettylights-syntax-sublimelinter-gutter-mark: #A0A0A0;
+    --color-prettylights-syntax-constant-other-reference-link: #DDDDDD;
+
+    --color-btn-text: #E5E5E5;
+    --color-btn-bg: #333333;
+    --color-btn-border: #474747;
+    --color-btn-shadow: none;
+    --color-btn-inset-shadow: none;
+    --color-btn-hover-bg: #3D3D3D;
+    --color-btn-hover-border: #474747;
+    --color-btn-active-bg: #474747;
+    --color-btn-active-border: #474747;
+    --color-btn-selected-bg: #474747;
+    --color-btn-primary-text: #222222;
+    --color-btn-primary-bg: #E5E5E5;
+    --color-btn-primary-border: #E5E5E5;
+    --color-btn-primary-shadow: none;
+    --color-btn-primary-inset-shadow: none;
+    --color-btn-primary-hover-bg: #FFFFFF;
+    --color-btn-primary-hover-border: #FFFFFF;
+    --color-btn-primary-selected-bg: #FFFFFF;
+    --color-btn-primary-selected-shadow: none;
+    --color-btn-primary-disabled-text: #A0A0A0;
+    --color-btn-primary-disabled-bg: #474747;
+    --color-btn-primary-disabled-border: #474747;
+
+    --color-action-list-item-default-hover-bg: #3D3D3D;
+    --color-segmented-control-bg: #2B2B2B;
+    --color-segmented-control-button-bg: #333333;
+    --color-segmented-control-button-selected-border: #A0A0A0;
+
+    /* Comments are surfaces: the surface fill, with borders that match it */
+    --color-fg-default: #DDDDDD;
+    --color-fg-muted: #A0A0A0;
+    --color-fg-subtle: #A0A0A0;
+    --color-canvas-default: #333333;
+    --color-canvas-overlay: #333333;
+    --color-canvas-inset: #222222;
+    --color-canvas-subtle: #333333;
+    --color-border-default: #333333;
+    --color-border-muted: #474747;
+    --color-neutral-muted: #3D3D3D;
+
+    --color-accent-fg: #E5E5E5;
+    --color-accent-emphasis: #E5E5E5;
+    --color-accent-muted: #474747;
+    --color-accent-subtle: #3D3D3D;
+
+    --color-success-fg: #DDDDDD;
+    --color-attention-fg: #A0A0A0;
+    --color-attention-muted: #474747;
+    --color-attention-subtle: #3D3D3D;
+    --color-danger-fg: #F08C8C;
+    --color-danger-muted: #474747;
+    --color-danger-subtle: #3D3D3D;
+    --color-primer-shadow-inset: none;
+    --color-scale-gray-1: #3D3D3D;
+    --color-scale-blue-1: #474747;
+    --color-social-reaction-bg-hover: #3D3D3D;
+    --color-social-reaction-bg-reacted-hover: #474747;
+  }
+}
+
+/* Principles: no shadows, no transitions or animation, 4px corners */
+main *, main *::before, main *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+main .rounded,
+main .rounded-md { border-radius: 4px; }
+main .rounded-t { border-top-left-radius: 4px; border-top-right-radius: 4px; }
+main .rounded-b-md { border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; }
+/* Avatars get the tag corner, not a circle: nothing on the site is fully round */
+main img.rounded-full { border-radius: 2px; }
+
+/* Focus: the site's 2px outline in the title color */
+main a:focus-visible,
+main button:focus-visible,
+main [role="button"]:focus-visible,
+main textarea:focus-visible,
+main input:focus-visible {
+  outline: 2px solid var(--color-accent-fg);
+  outline-offset: 2px;
+}
+
+main .pagination-loader-container { background-image: none; }
+main .gsc-loading-image { background-image: none; }

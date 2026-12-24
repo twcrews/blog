@@ -1,0 +1,25 @@
+import { Meta, Markdown } from "@storybook/addon-docs/blocks";
+import { spec } from "../lib/spec.js";
+import globe from "../../icons/globe.svg?raw";
+import github from "../../icons/github.svg?raw";
+import x from "../../icons/x.svg?raw";
+import linkedin from "../../icons/linkedin.svg?raw";
+
+<Meta title="Assets/Icons" />
+
+# Icons
+
+Shown inline, taking `color-title`, as the spec requires.
+
+<div className="ds-panel">
+  <div className="ds-assets">
+    {[["globe.svg", globe, true], ["github.svg", github], ["x.svg", x], ["linkedin.svg", linkedin]].map(([name, svg, stroke]) => (
+      <figure key={name}>
+        <div className={stroke ? "ds-icon ds-icon-stroke" : "ds-icon"} dangerouslySetInnerHTML={{ __html: svg }} />
+        <figcaption>{name}</figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+
+<Markdown>{spec("Assets: Icons")}</Markdown>

@@ -1,0 +1,36 @@
+import { Meta, Markdown } from "@storybook/addon-docs/blocks";
+import readme from "../README.md?raw";
+import { summary } from "./lib/spec.js";
+
+<Meta title="Introduction" />
+
+# crews.blog design system
+
+<Markdown>{summary}</Markdown>
+
+This Storybook is the design system's home and its source of truth. Everything shown here comes from the files in the `design-system/` folder of the blog repository:
+
+- **The spec** is `DESIGN.md`. Every docs page quotes it directly, so editing the spec updates these pages.
+- **The components** are `css/crews-blog.css` and `js/crews-blog.js`. The stories load them exactly as the site does.
+- **The examples** in `examples/` are the tested reference pages. Each component's story renders its example unchanged.
+- **The tokens** live in `tokens.json`, compiled into `css/tokens.css`. Change both together.
+
+Use the toolbar to check every component in light mode, dark mode, and at phone width. The system has one breakpoint, at 640px.
+
+## Running it
+
+```sh
+npm run storybook        # from the repository root, then open http://localhost:6006
+npm run build-storybook  # static build in design-system/storybook-static
+```
+
+## Changing the system
+
+1. Update `DESIGN.md` first. It holds the rules.
+2. Make the change in the CSS, JS or tokens.
+3. Update or add the matching page in `examples/`. A new example needs a story file beside the others in `stories/`.
+4. Check it here in both themes, at 375px, and in print preview.
+
+## Files
+
+<Markdown>{readme.replace(/^# .*\n/, "")}</Markdown>

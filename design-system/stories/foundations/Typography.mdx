@@ -1,0 +1,33 @@
+import { Meta, Markdown } from "@storybook/addon-docs/blocks";
+import { spec } from "../lib/spec.js";
+import { tokens, typeStyle, typeSummary } from "../lib/tokens.js";
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+<Markdown>{spec("Typography")}</Markdown>
+
+## Type tokens
+
+Every text style in `tokens.json`, set in the real fonts. Mobile styles apply below 640px.
+
+{tokens.type.groups.map((group) => (
+  <div key={group.name}>
+    <h3>{group.name}</h3>
+    <div className="ds-panel">
+      {group.styles.map((style) => (
+        <div className="ds-specimen" key={style.name}>
+          <div className="ds-specimen-meta">
+            <b>{style.name}</b>
+            {typeSummary(style, group)}
+          </div>
+          <div>
+            <p style={typeStyle(style, group)}>{style.sample}</p>
+            {style.usage && <div className="ds-specimen-meta">{style.usage}</div>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+))}

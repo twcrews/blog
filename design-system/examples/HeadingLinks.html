@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeadingLinks: crews.blog example</title>
+<!-- HeadingLinks. Hover a heading; the second shows its link as on hover. Working reference markup; see DESIGN.md for the rules. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/crews-blog.css">
+<script src="../js/crews-blog.js"></script>
+</head>
+<body>
+<article class="page" data-category="technology" style="padding-top:1rem">
+<div class="post-body">
+  <h2 id="what-i-took-away">What I took away</h2>
+  <p>The sidebar, the share buttons and the colored headings went first.</p>
+  <h3 id="what-stayed" class="demo-hover">What stayed</h3>
+  <p>The text, and a single accent for each category.</p>
+</div>
+</article>
+<style>.demo-hover > .heading-link{opacity:1}</style>
+<script>
+CrewsBlog.initHeadingLinks();
+</script>
+</body>
+</html>

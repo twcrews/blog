@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteFooter: crews.blog example</title>
+<!-- SiteFooter. A short page: the footer still sits at the bottom of the screen. Working reference markup; see DESIGN.md for the rules. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/crews-blog.css">
+<script src="../js/crews-blog.js"></script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="site-logo" href="#"><b>crews</b>.blog</a>
+  <nav class="site-tabs" aria-label="Categories">
+    <a class="site-tab" href="#" data-category="technology">Technology</a>
+    <a class="site-tab" href="#" data-category="religion">Religion</a>
+  </nav>
+</header>
+<main class="page">
+  <h1 class="post-title">Page not found</h1>
+  <p class="post-dek">This page is missing or deleted.</p>
+</main>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <a class="site-footer-logo" href="#"><b>crews</b>.blog</a>
+    <nav class="site-footer-links" aria-label="Site">
+      <a href="#">About</a>
+      <a href="#">RSS</a>
+      <a href="#">GitHub</a>
+    </nav>
+    <p class="site-footer-note">© 2026 crews.blog</p>
+  </div>
+</footer>
+<script>
+CrewsBlog.initNav(document.querySelector(".site-nav"));
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArchiveHeader: crews.blog example</title>
+<!-- ArchiveHeader. A category with subcategories, a subcategory, a tag and a type. Working reference markup; see DESIGN.md for the rules. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/crews-blog.css">
+<script src="../js/crews-blog.js"></script>
+</head>
+<body>
+<div class="page" data-category="technology" style="padding-top:2rem;padding-bottom:1rem">
+<header class="archive-header" data-kind="category">
+  <h1 class="archive-title">Technology</h1>
+  <p class="archive-meta">Category · 24 posts</p>
+  <nav class="archive-subcategories" aria-label="Subcategories">
+    <ul><li><a href="#">Web<span class="archive-count">12</span></a></li><li><a href="#">Tools<span class="archive-count">7</span></a></li><li><a href="#">Design<span class="archive-count">5</span></a></li></ul>
+  </nav>
+</header>
+</div>
+<div class="page" data-category="technology" style="padding-top:2rem;padding-bottom:1rem;border-top:1px dashed var(--color-border)">
+<header class="archive-header" data-kind="category">
+  <nav class="post-preview-crumbs" aria-label="Category"><a href="#">Technology</a> <span class="post-preview-sep" aria-hidden="true">/</span> <a href="#">Web</a></nav>
+  <h1 class="archive-title">CSS</h1>
+  <p class="archive-meta">Category · 12 posts</p>
+</header>
+</div>
+<div class="page" style="padding-top:2rem;padding-bottom:1rem;border-top:1px dashed var(--color-border)">
+<header class="archive-header" data-kind="tag">
+  <h1 class="archive-title">typography</h1>
+  <p class="archive-meta">Tag · 7 posts</p>
+</header>
+</div>
+<div class="page" style="padding-top:2rem;padding-bottom:2rem;border-top:1px dashed var(--color-border)">
+<header class="archive-header" data-kind="type">
+  <h1 class="archive-title">Essay</h1>
+  <p class="archive-meta">Type · 23 posts</p>
+</header>
+</div>
+</body>
+</html>

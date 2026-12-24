@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeBlock: crews.blog example</title>
+<!-- CodeBlock. Inline code, and blocks with a language bar. Working reference markup; see DESIGN.md for the rules. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/crews-blog.css">
+<script src="../js/crews-blog.js"></script>
+</head>
+<body>
+<div class="page" data-category="technology">
+<div class="post-body">
+  <p>Set <code>scroll-padding-top</code> on the root so anchors clear the sticky bar.</p>
+  <pre><code class="language-css">@media (min-width: 640px) {
+  html {
+    scroll-padding-top: 3.5rem;
+  }
+}</code></pre>
+  <pre><code class="language-csharp">var post = await posts.FindAsync(slug);
+return post?.Title ?? "Untitled";</code></pre>
+</div>
+</div>
+<script>
+CrewsBlog.initCode();
+</script>
+</body>
+</html>

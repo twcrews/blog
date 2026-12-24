@@ -1,0 +1,183 @@
+/* crews.blog tokens, compiled from tokens.json. Load before crews-blog.css. */
+
+@font-face {
+  font-family: "Archivo";
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/Archivo-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/SourceSerif4-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4";
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/SourceSerif4-Italic-latin.woff2") format("woff2");
+}
+
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --radius: 4px;
+  --radius-tag: 2px;
+  --layout-content-max: 40rem;
+  --layout-gutter: 2rem;
+  --layout-gutter-mobile: 1rem;
+  --layout-nav-height: 3.5rem;
+  --layout-nav-height-mobile: 3rem;
+  --layout-burger-width: 1.5rem;
+  --layout-surface-padding: 1.25rem;
+  --layout-surface-padding-mobile: 1rem;
+  --layout-divider-width: 4rem;
+  --layout-hero-ratio: 2 / 1;
+  --layout-control-height: 2.5rem;
+  --layout-profile-size: 8rem;
+  --layout-quote-width: 15rem;
+  --layout-search-width: 20rem;
+  --layout-preview-image-width: 14rem;
+  --layout-hero-max-height: 32rem;
+  --stroke-border: 1px;
+  --stroke-link-hover: 2px;
+  --stroke-focus: 2px;
+  --stroke-accent: 4px;
+  --stroke-burger: 3px;
+  --stroke-accent-hover: 8px;
+  --font-title: "Archivo", system-ui, sans-serif;
+  --font-heading: "Archivo", system-ui, sans-serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Light by default */
+:root, [data-theme="light"] {
+  --color-site-bg: #FFFFFF;
+  --color-page-bg: #FFFFFF;
+  --color-surface-bg: #FFFFFF;
+  --color-title: #000000;
+  --color-body: #1A1A1A;
+  --color-dek: #555555;
+  --color-muted: #6B6B6B;
+  --color-border: #E5E5E5;
+  --color-surface-edge: var(--color-border);
+  --color-surface-border: var(--color-border);
+  --color-field-border: var(--color-muted);
+  --color-quote-mark: #E5E5E5;
+  --color-mark: #E5E5E5;
+  --color-hover-bg: #F2F2F2;
+  --color-press-bg: #E5E5E5;
+  --color-surface-hover-bg: #F2F2F2;
+  --color-surface-press-bg: #E5E5E5;
+  --color-accent: var(--accent-technology);
+  --accent-technology: var(--accent-azure);
+  --accent-religion: var(--accent-violet);
+  --accent-lifestyle: var(--accent-gold);
+  --accent-sports: var(--accent-red);
+  --accent-culture: var(--accent-green);
+  --accent-politics: var(--accent-blue);
+  --accent-red: #FF0000;
+  --accent-orange: #DE7700;
+  --accent-gold: #B78C00;
+  --accent-chartreuse: #58A400;
+  --accent-green: #00AA00;
+  --accent-spring: #00A85A;
+  --accent-cyan: #00A3A3;
+  --accent-azure: #0088FF;
+  --accent-blue: #0000FF;
+  --accent-violet: #8800FF;
+  --accent-magenta: #FF00FF;
+  --accent-rose: #FF0088;
+}
+
+/* Dark follows the system unless the page sets data-theme="light" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-site-bg: #222222;
+    --color-page-bg: #222222;
+    --color-surface-bg: #333333;
+    --color-title: #E5E5E5;
+    --color-body: #DDDDDD;
+    --color-dek: #B3B3B3;
+    --color-muted: #A0A0A0;
+    --color-border: #444444;
+    --color-surface-edge: var(--color-surface-bg);
+    --color-surface-border: #474747;
+    --color-field-border: var(--color-muted);
+    --color-quote-mark: #474747;
+    --color-mark: #474747;
+    --color-hover-bg: #2B2B2B;
+    --color-press-bg: #444444;
+    --color-surface-hover-bg: #3D3D3D;
+    --color-surface-press-bg: #474747;
+    --color-accent: var(--accent-technology);
+    --accent-technology: var(--accent-azure);
+    --accent-religion: var(--accent-violet);
+    --accent-lifestyle: var(--accent-gold);
+    --accent-sports: var(--accent-red);
+    --accent-culture: var(--accent-green);
+    --accent-politics: var(--accent-blue);
+    --accent-red: #C63C3C;
+    --accent-orange: #B27734;
+    --accent-gold: #B29434;
+    --accent-chartreuse: #6FB234;
+    --accent-green: #34B234;
+    --accent-spring: #34B277;
+    --accent-cyan: #34B2B2;
+    --accent-azure: #3477B2;
+    --accent-blue: #6161D1;
+    --accent-violet: #904DCB;
+    --accent-magenta: #B435B4;
+    --accent-rose: #BF3880;
+  }
+}
+
+[data-theme="dark"] {
+  --color-site-bg: #222222;
+  --color-page-bg: #222222;
+  --color-surface-bg: #333333;
+  --color-title: #E5E5E5;
+  --color-body: #DDDDDD;
+  --color-dek: #B3B3B3;
+  --color-muted: #A0A0A0;
+  --color-border: #444444;
+  --color-surface-edge: var(--color-surface-bg);
+  --color-surface-border: #474747;
+  --color-field-border: var(--color-muted);
+  --color-quote-mark: #474747;
+  --color-mark: #474747;
+  --color-hover-bg: #2B2B2B;
+  --color-press-bg: #444444;
+  --color-surface-hover-bg: #3D3D3D;
+  --color-surface-press-bg: #474747;
+  --color-accent: var(--accent-technology);
+  --accent-technology: var(--accent-azure);
+  --accent-religion: var(--accent-violet);
+  --accent-lifestyle: var(--accent-gold);
+  --accent-sports: var(--accent-red);
+  --accent-culture: var(--accent-green);
+  --accent-politics: var(--accent-blue);
+  --accent-red: #C63C3C;
+  --accent-orange: #B27734;
+  --accent-gold: #B29434;
+  --accent-chartreuse: #6FB234;
+  --accent-green: #34B234;
+  --accent-spring: #34B277;
+  --accent-cyan: #34B2B2;
+  --accent-azure: #3477B2;
+  --accent-blue: #6161D1;
+  --accent-violet: #904DCB;
+  --accent-magenta: #B435B4;
+  --accent-rose: #BF3880;
+}

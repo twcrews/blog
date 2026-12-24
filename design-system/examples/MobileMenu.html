@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MobileMenu: crews.blog example</title>
+<!-- MobileMenu. Below 640px, shown open. Working reference markup; see DESIGN.md for the rules. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/crews-blog.css">
+<script src="../js/crews-blog.js"></script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="site-logo" href="#"><b>crews</b>.blog</a>
+  <nav class="site-tabs" aria-label="Categories">
+    <a class="site-tab" href="#" data-category="technology" aria-current="true">Technology</a>
+    <a class="site-tab" href="#" data-category="religion">Religion</a>
+    <a class="site-tab" href="#" data-category="lifestyle">Lifestyle</a>
+    <a class="site-tab" href="#" data-category="sports">Sports</a>
+    <a class="site-tab" href="#" data-category="culture">Culture</a>
+    <a class="site-tab" href="#" data-category="politics">Politics</a>
+  </nav>
+</header>
+<article class="page" data-category="technology">
+  <h1 class="post-title">Why I keep this site quiet</h1>
+</article>
+<script>
+var nav = CrewsBlog.initNav(document.querySelector(".site-nav"));
+nav.openMobile();
+document.fonts.ready.then(function () { nav.openMobile(); });
+</script>
+</body>
+</html>

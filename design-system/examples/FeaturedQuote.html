@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeaturedQuote: crews.blog example</title>
+<!-- FeaturedQuote. In the right margin at 1024px and wider; after the first paragraph below that. Working reference markup; see DESIGN.md for the rules. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/crews-blog.css">
+<script src="../js/crews-blog.js"></script>
+</head>
+<body>
+<article class="page" data-category="technology">
+<header class="post-header">
+  <h1 class="post-title">Why I keep this site quiet</h1>
+  <p class="post-dek">A short note on type, space, and leaving things out.</p>
+  <p class="post-meta"><time datetime="2026-12-16">December 16, 2026</time> · <a href="#">Essay</a> · <a href="#">Technology</a> · <a href="#">Design</a></p>
+  <hr class="accent-divider">
+</header>
+<div class="post-body">
+  <aside class="featured-quote" aria-label="Featured quote"><p>Every element on a page asks for attention. A quiet page is one that asks only for the reading.</p></aside>
+  <p>Content carries the design. When I rebuilt this site I started by taking things away: the sidebar, the share buttons, the colored headings, until what remained was the text and a single accent for each category.</p>
+  <p>That accent is the only color most pages show. It marks the tab you came from, the bar under the title, and the underline of each link.</p>
+  <p>Everything else is type and space.</p>
+</div>
+</article>
+<script>
+CrewsBlog.initFeaturedQuote();
+</script>
+</body>
+</html>

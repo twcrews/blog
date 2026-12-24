@@ -1,0 +1,27 @@
+{
+  "name": "@crews-blog/design-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The crews.blog design system: tokens, CSS, JS, fonts, brand assets, and its Storybook.",
+  "exports": {
+    "./css/*": "./css/*",
+    "./js/*": "./js/*",
+    "./fonts/*": "./fonts/*",
+    "./brand/*": "./brand/*",
+    "./icons/*": "./icons/*",
+    "./giscus/*": "./giscus/*",
+    "./og/*": "./og/*",
+    "./tokens.json": "./tokens.json"
+  },
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/html-vite": "^11.1.0",
+    "storybook": "^11.1.0",
+    "vite": "^8.4.5"
+  }
+}

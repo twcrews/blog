@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footnotes: crews.blog example</title>
+<!-- Footnotes. Numbers link to notes; arrows link back. Note 1 shown as just jumped to.. Working reference markup; see DESIGN.md for the rules. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/crews-blog.css">
+<script src="../js/crews-blog.js"></script>
+</head>
+<body>
+<article class="page" data-category="technology" style="padding-top:1.5rem">
+<div class="post-body">
+  <p>Content carries the design. When I rebuilt this site I started by taking things away: the sidebar, the share buttons, the colored headings,<sup><a href="#user-content-fn-1" id="user-content-fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup> until what remained was the text and a single accent for each category.</p>
+  <p>That accent is the only color most pages show. Everything else is type and space.<sup><a href="#user-content-fn-2" id="user-content-fnref-2" data-footnote-ref aria-describedby="footnote-label">2</a></sup></p>
+  <section data-footnotes class="footnotes"><h2 class="sr-only" id="footnote-label">Footnotes</h2>
+    <ol>
+      <li id="user-content-fn-1"><p>The colored headings were the hardest to give up. They made skimming easy, but they also made every page look the same. <a href="#user-content-fnref-1" data-footnote-backref aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p></li>
+      <li id="user-content-fn-2"><p>Tufte calls this the data-ink ratio. A blog is not a chart, but the idea carries. <a href="#user-content-fnref-2" data-footnote-backref aria-label="Back to reference 2" class="data-footnote-backref">↩</a></p></li>
+    </ol>
+  </section>
+</div>
+</article>
+<script>
+history.replaceState(null, "", "#user-content-fn-1");
+window.scrollTo(0, 0);
+</script>
+</body>
+</html>

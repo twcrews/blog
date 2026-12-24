@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OverflowMenu: crews.blog example</title>
+<!-- OverflowMenu. Tabs that do not fit move into More. Working reference markup; see DESIGN.md for the rules. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/crews-blog.css">
+<script src="../js/crews-blog.js"></script>
+</head>
+<body>
+<div style="width:470px">
+<header class="site-nav">
+  <a class="site-logo" href="#"><b>crews</b>.blog</a>
+  <nav class="site-tabs" aria-label="Categories">
+    <a class="site-tab" href="#" data-category="technology" aria-current="true">Technology</a>
+    <a class="site-tab" href="#" data-category="religion">Religion</a>
+  </nav>
+</header>
+</div>
+<div style="height:8rem"></div>
+<script>
+var menu = CrewsBlog.initNav(document.querySelector(".site-nav"));
+menu.open();
+document.fonts.ready.then(function () { setTimeout(menu.open, 0); });
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search: crews.blog example</title>
+<!-- Search. Desktop, shown open. Working reference markup; see DESIGN.md for the rules. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/crews-blog.css">
+<script src="../js/crews-blog.js"></script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="site-logo" href="#"><b>crews</b>.blog</a>
+  <nav class="site-tabs" aria-label="Categories">
+    <a class="site-tab" href="#" data-category="technology" aria-current="true">Technology</a>
+    <a class="site-tab" href="#" data-category="religion">Religion</a>
+  </nav>
+</header>
+<div style="height:6rem"></div>
+<script>
+var nav = CrewsBlog.initNav(document.querySelector(".site-nav"));
+nav.openSearch();
+document.fonts.ready.then(function () { nav.openSearch(); });
+</script>
+</body>
+</html>

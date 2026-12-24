@@ -1,12 +1,12 @@
-- [TL;DR](#tldr)
-- [Frequency Always Beats Quantity](#frequency-always-beats-quantity)
-- [The Importance of Feedback](#the-importance-of-feedback)
-- [A Hypothetical Scenario](#a-hypothetical-scenario)
-- [A Thought on Velocity](#a-thought-on-velocity)
-- [In Conclusion](#in-conclusion)
-
-
-2023-07-06
+---
+title: "Release Less Code More Often"
+summary: "You aren't shipping often enough"
+date: 2023-07-06
+category: "Technology"
+subcategory: "Software Engineering"
+tags: ["devops", "project-management", "ci-cd", "agile"]
+quote: "One feature delivered each week is preferable to ten features delivered each month."
+---
 
 *Agile Development* is the buzzword (buzzphrase?) of our time. It's universally self-attributed by modern development teams, although true adherance to its namesake manifesto seems scanty at best.
 

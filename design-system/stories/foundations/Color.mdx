@@ -1,0 +1,29 @@
+import { Meta, Markdown, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
+import { spec } from "../lib/spec.js";
+import { colorGroups, colorValue, colorAlias } from "../lib/tokens.js";
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+<Markdown>{spec("Color")}</Markdown>
+
+## Color tokens
+
+Every color in `tokens.json`, in light and dark mode. Aliases name the token they point at.
+
+{colorGroups.map((group) => (
+  <div key={group.title}>
+    <h3>{group.title}</h3>
+    <ColorPalette>
+      {group.tokens.map((token) => (
+        <ColorItem
+          key={token.name}
+          title={token.name}
+          subtitle={(colorAlias(token.name) ? `Same as ${colorAlias(token.name)}. ` : "") + (token.usage || "")}
+          colors={{ Light: colorValue(token.name, "light"), Dark: colorValue(token.name, "dark") }}
+        />
+      ))}
+    </ColorPalette>
+  </div>
+))}

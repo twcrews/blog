@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkipLink: crews.blog example</title>
+<!-- SkipLink. Shown here with keyboard focus; hidden otherwise. Working reference markup; see DESIGN.md for the rules. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/crews-blog.css">
+<script src="../js/crews-blog.js"></script>
+</head>
+<body>
+<a class="skip-link demo-focus" href="#main">Skip to content</a>
+<header class="site-nav">
+  <a class="site-logo" href="#"><b>crews</b>.blog</a>
+  <nav class="site-tabs" aria-label="Categories">
+    <a class="site-tab" href="#" data-category="technology">Technology</a>
+    <a class="site-tab" href="#" data-category="religion">Religion</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1" class="page" style="padding-top:2rem"><p style="margin:0;max-width:40rem">The page starts here.</p></main>
+<style>.skip-link.demo-focus{width:auto;height:auto;padding:var(--space-2) var(--space-4);clip:auto;border:var(--stroke-border) solid var(--color-title);outline:var(--stroke-focus) solid var(--color-title);outline-offset:var(--stroke-focus)}</style>
+<script>
+CrewsBlog.initNav(document.querySelector(".site-nav"));
+</script>
+</body>
+</html>
