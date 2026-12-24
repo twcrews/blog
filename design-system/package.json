@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "description": "The crews.blog design system: tokens, CSS, JS, fonts, brand assets, and its Storybook.",
+  "license": "MIT",
   "exports": {
     "./css/*": "./css/*",
     "./js/*": "./js/*",
