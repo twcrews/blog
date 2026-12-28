@@ -7,6 +7,9 @@ category: "Technology"
 subcategory: "Software Engineering"
 tags: ["devops", "project-management", "ci-cd", "agile"]
 quote: "One feature delivered each week is preferable to ten features delivered each month."
+heroImage: ./hero.webp
+heroAlt: "A group of 3 large pipelines extends to the horizon"
+heroCaption: "Rockwell Automation (rockwellautomation.com)"
 ---
 
 *Agile Development* is the buzzword (buzzphrase?) of our time. It's universally self-attributed by modern development teams, although true adherance to its namesake manifesto seems scanty at best.
