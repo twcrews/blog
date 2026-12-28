@@ -863,8 +863,8 @@ body:has(> .site-footer) {
   background: var(--color-accent);
 }
 
-/* Featured quote: from the post's quote front matter. In the right margin on wide screens,
-   otherwise just after the first paragraph. */
+/* Featured quote: from the post's quote front matter, just after the first paragraph.
+   At 640px and wider it floats right and the text wraps around it. */
 .featured-quote { margin: 0 0 1.25em; }
 .featured-quote p {
   margin: 0;
@@ -879,14 +879,11 @@ body:has(> .site-footer) {
   font: 900 9rem/1 var(--font-title);
   color: var(--color-quote-mark);
 }
-@media (min-width: 64rem) {
-  .post-body:has(> .featured-quote) { position: relative; }
+@media (min-width: 640px) {
   .post-body > .featured-quote {
-    position: absolute;
-    top: 0;
-    left: calc(100% + var(--space-12));
-    width: var(--layout-quote-width);
-    margin: 0;
+    float: right;
+    width: min(var(--layout-quote-width), 40%);
+    margin: 0 0 var(--space-8) var(--space-12);
   }
 }
 
@@ -921,7 +918,7 @@ body:has(> .site-footer) {
 
 /* The notes under the post */
 .footnotes {
-  max-width: var(--layout-content-max);
+  max-width: var(--layout-post-max);
   margin: 3em 0 0;
   padding-top: var(--space-6);
   border-top: var(--stroke-border) solid var(--color-border);
@@ -1008,7 +1005,7 @@ body:has(> .site-footer) {
 .comments .giscus-frame { border: 0; color-scheme: light dark; } /* match the frame's own setting, or browsers paint it an opaque background */
 
 /* Post body */
-.post-body { max-width: var(--layout-content-max); color: var(--color-body); }
+.post-body { max-width: var(--layout-post-max); color: var(--color-body); }
 .post-body p { margin: 0 0 1.25em; }
 .post-body > :first-child { margin-top: 0; }
 .post-body > :last-child { margin-bottom: 0; }

@@ -22,7 +22,7 @@ Archivo sets titles, headings and all interface text. Source Serif 4 sets the de
 - In post previews, set the title in `preview-title` and the dek in `preview-dek`.
 - Below 640px, use the styles ending in `-mobile`. `heading-4` and `caption` keep their size.
 - Sizes are in rem at a 16px root. Body text is 18px through `body`; do not change the root size to 18px.
-- Cap body text at `layout-content-max`, about 68 characters. Space paragraphs `1.25em` apart with no first-line indent.
+- Cap post body text at `layout-post-max` (58rem) and other text at `layout-content-max`, about 68 characters. Space paragraphs `1.25em` apart with no first-line indent.
 - Give headings `2em` above and `0.5em` below.
 
 The font files here cover Latin characters. The site can load the same families from Google Fonts:
@@ -66,7 +66,7 @@ Everything inside `.post-body` takes its color from the text tokens and its one 
 - Code uses the reader's system monospace. Inline code sits on a `color-hover-bg` fill; code blocks are surfaces with a bar on top: the language on the left, a Copy button on the right (`CrewsBlog.initCode()`). There is no syntax highlighting.
 - List markers are `color-muted`. Items are `0.5em` apart.
 - Images fill the column at most, with square corners and no frame. Captions are `caption` in `color-muted`, `space-2` below the image.
-- A post's `quote` front matter becomes a FeaturedQuote: a large pale opening quote mark over a 1.25rem serif line, in the right margin on wide screens and after the first paragraph elsewhere. See FeaturedQuote.
+- A post's `quote` front matter becomes a FeaturedQuote: a large pale opening quote mark over a 1.25rem serif line, after the first paragraph, floated right with the text wrapping around it at 640px and wider. See FeaturedQuote.
 - Footnotes collect under the post as "Notes", after a hairline. Their numbers link down to them and back arrows link up. See Footnotes.
 - Each heading in a post gets a "#" link to its section. See HeadingLinks.
 - After the post and its Notes, "Continue reading" offers three related posts. See RelatedPosts.
@@ -94,7 +94,7 @@ Everything inside `.post-body` takes its color from the text tokens and its one 
 
 ## Layout
 
-- The content column is at most `layout-content-max` wide and left-aligned, inside a gutter of `layout-gutter` on desktop and `layout-gutter-mobile` on mobile.
+- The content column is at most `layout-content-max` wide and left-aligned, inside a gutter of `layout-gutter` on desktop and `layout-gutter-mobile` on mobile. A post's body and notes run wider, to `layout-post-max`: the content column plus the room a margin quote would take (`space-12` and `layout-quote-width`), with the featured quote floated inside it.
 - Leave `space-12` between the nav and the title on desktop, and `space-8` on mobile.
 - Take every other gap from the spacing scale.
 - The homepage opens with a featured post, its hero edge to edge under the nav, then a "Latest" list across every category. See HomePage.
@@ -106,7 +106,7 @@ Everything inside `.post-body` takes its color from the text tokens and its one 
 - A not-found page says so plainly and suggests one post, picked at random. See NotFoundPage.
 - Every page starts with a hidden "Skip to content" link that appears on the first Tab press. See SkipLink.
 - Every page ends with the SiteFooter. On short pages it sits at the bottom of the screen.
-- The main breakpoint is 640px; a second one at 64rem (1024px) is used only to lift the featured quote into the margin. Narrower than 640px is mobile: the nav scrolls away, and the category tabs give way to a menu button.
+- The breakpoint is 640px. Narrower than 640px is mobile: the nav scrolls away, and the category tabs give way to a menu button.
 
 ## Wordmark and iconography
 
@@ -326,7 +326,7 @@ The wrapper for post content. It styles paragraphs, headings, links, emphasis an
 
 Put rendered post HTML inside `<div class="post-body">`. Links use the accent set by `data-category` on the page root.
 
-- Text is capped at `layout-content-max`, about 68 characters.
+- Text is capped at `layout-post-max` (58rem), wider than the rest of the page so it can flow around the featured quote.
 - Paragraphs are `1.25em` apart with no first-line indent.
 - Headings have `2em` above and `0.5em` below.
 - Links keep the body color with a 1px underline in `color-accent`, 2px on hover. Never color the link text.
@@ -437,7 +437,7 @@ You provide the header row, the data and, if you want one, a caption.
 
 ## FeaturedQuote
 
-The one sentence that captures the heart of a post, from the `quote` front matter, set apart with a large pale opening quote mark. On wide screens it sits in the empty right margin beside the opening paragraphs; elsewhere it follows the first paragraph. Either way it leaves the post header alone.
+The one sentence that captures the heart of a post, from the `quote` front matter, set apart with a large pale opening quote mark. It follows the first paragraph, and at 640px and wider it floats right so the text wraps around it. Either way it leaves the post header alone.
 
 ```html
 <div class="post-body">
@@ -451,11 +451,10 @@ The one sentence that captures the heart of a post, from the `quote` front matte
 
 Render the `<aside>` as the first child of `.post-body` when the post has a `quote`, and nothing when it does not. You provide only the quote text, without quotation marks: the mark is drawn for you.
 
-- **Placement.** `CrewsBlog.initFeaturedQuote()` moves it to just after the first paragraph, so your template never has to split the post. At 64rem (1024px) and wider it then lifts into the right margin, top-aligned with the first paragraph, `space-12` from the text column and `layout-quote-width` wide. It takes no room in the column there, so the text runs on undisturbed. Below 64rem it sits in the column after the first paragraph, with paragraph spacing around it. Without JavaScript it shows at the top of the post body.
+- **Placement.** `CrewsBlog.initFeaturedQuote()` moves it to just after the first paragraph, so your template never has to split the post. At 640px and wider it floats right inside the text column, `layout-quote-width` wide (at most 40% of the column), with `space-12` between it and the text on its left and `space-8` below. The text that follows wraps around it. Below 640px it sits in the column after the first paragraph, with paragraph spacing around it. Without JavaScript it shows at the top of the post body.
 - **Mark.** One opening quote mark (“) in Archivo 900 at 9rem, in `color-quote-mark`, above the quote. It is pale on purpose: an ornament, not text, so it follows the no-accent-text rule. It is hidden from screen readers. No closing mark.
 - **Quote.** `featured-quote`: Source Serif 4 at 1.25rem in `color-title`, roman, never italic. No accent, rule, border or fill.
 - **One per post.** It is not a pull quote you repeat through the text. Ordinary quotations use Blockquote, which never gets a quote mark, so the mark alone tells the two apart.
-- This is the only place the system uses a second breakpoint (64rem). Everything else changes at 640px.
 
 ## Footnotes
 
