@@ -1005,7 +1005,7 @@ body:has(> .site-footer) {
   color: var(--color-title);
 }
 .comments .giscus, .comments .giscus-frame { width: 100%; }
-.comments .giscus-frame { border: 0; color-scheme: normal; }
+.comments .giscus-frame { border: 0; color-scheme: light dark; } /* match the frame's own setting, or browsers paint it an opaque background */
 
 /* Post body */
 .post-body { max-width: var(--layout-content-max); color: var(--color-body); }

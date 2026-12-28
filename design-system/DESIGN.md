@@ -598,6 +598,7 @@ You provide the repository and category ids from giscus.app, and host the theme 
 **The theme file** (`assets/Giscus/crews-blog.css`)
 
 - Giscus draws comments inside its own frame, so the site's stylesheet cannot reach them. The theme file restyles them with the same values: Archivo for names, buttons and labels; Source Serif 4 for what people write; text in `color-body`; metadata in `color-muted`.
+- The frame is transparent so the page shows through. Giscus declares `color-scheme: light dark` inside it, so the site gives `.giscus-frame` the same value: when the two differ, browsers paint an opaque background behind the frame in dark mode.
 - Each comment is a surface: white with a 1px `color-border` border in light mode, the `color-surface-bg` fill with no visible border in dark mode, 4px corners, no shadow.
 - Buttons are flat and change only their background on hover and press. The Comment button is the one filled button: `color-title` fill with `color-page-bg` text.
 - Links and focus use `color-title`, not GitHub blue: links are underlined, 2px on hover; focus is the site's 2px outline. Accent colors are not used, since the frame does not know the post's category.
