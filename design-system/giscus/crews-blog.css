@@ -238,5 +238,10 @@ main input:focus-visible {
   outline-offset: 2px;
 }
 
+/* The comment box keeps its inset fill when focused (Giscus switches it to the surface
+   color), so it stays visibly set into the surface around it */
+main .input-contrast,
+main .input-contrast:focus { background-color: var(--color-canvas-inset); }
+
 main .pagination-loader-container { background-image: none; }
 main .gsc-loading-image { background-image: none; }
