@@ -36,5 +36,5 @@ export const GISCUS = {
 	repo: 'twcrews/blog',
 	repoId: 'R_kgDOJyXgNA',
 	category: 'Comments',
-	categoryId: '',
+	categoryId: 'DIC_kwDOJyXgNM4DOiws',
 };
