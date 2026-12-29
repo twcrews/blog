@@ -7,6 +7,9 @@ category: "Technology"
 subcategory: "Software Engineering"
 tags: ["code", "architecture", "patterns", "design"]
 quote: "Common libraries are an attractive means to sweep the hard task of naming under the rug."
+heroImage: ./hero.webp
+heroAlt: "A dumpster full of garbage"
+heroCaption: "Peaceful Place (peacefulplaceorganizers.com)"
 ---
 
 As software engineers, we've all seen many large, well-architected projects that split their logic into multiple libraries. As our codebases grow larger and more complex, it's necessary to partition our code into a hierarchy of responsibility. If we didn't do this, we'd have a disorganized mess on our hands, taking the form of antipatterns such as spaghetti code or [The Blob](https://sourcemaking.com/antipatterns/the-blob).
